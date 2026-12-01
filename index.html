@@ -145,7 +145,9 @@ body>*{position:relative;z-index:1}
 .credits-heading .kicker{color:#b51f2b}
 .credits-heading h2{font-size:clamp(42px,6vw,68px);margin:17px 0}
 .credits-heading>p{font-size:16px;color:#666;max-width:620px}
-.credits-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 70px}
+.credits-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 70px;align-items:start}
+.credits-detail-grid{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:34px 70px;align-items:start}
+.credits-detail-right{display:grid;gap:34px;align-content:start}
 .credits-block{border-top:1px solid #dfd5d3;padding-top:16px}
 .credits-label{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#b51f2b;margin-bottom:14px}
 .credits-block p,.credits-list{font-size:13px;line-height:1.8;color:#555}
@@ -158,7 +160,7 @@ body>*{position:relative;z-index:1}
 .uff-signature{display:flex;align-items:center;gap:18px;color:#004f9f;font:600 11px var(--mono);letter-spacing:.04em}
 .uff-signature img{display:block;width:150px;height:auto}
 .credits-note{text-align:right;font:9px/1.8 var(--mono);color:#888;letter-spacing:.04em;text-transform:uppercase}
-@media(max-width:760px){.credits{padding:75px 20px 35px}.credits-grid{grid-template-columns:1fr;gap:28px}.credits-bottom{align-items:start;flex-direction:column}.credits-note{text-align:left}.uff-signature img{width:125px}}
+@media(max-width:760px){.credits{padding:75px 20px 35px}.credits-grid,.credits-detail-grid{grid-template-columns:1fr;gap:28px}.credits-detail-grid{grid-column:auto}.credits-detail-right{gap:28px}.credits-bottom{align-items:start;flex-direction:column}.credits-note{text-align:left}.uff-signature img{width:125px}}
 
 
 .two-line-title{max-width:1000px}
@@ -465,28 +467,32 @@ body>*{position:relative;z-index:1}
         <div class="credits-label">Desenvolvimento</div>
         <p>Website programado com auxílio de IA.</p>
       </div>
-      <div class="credits-block">
-        <div class="credits-label">Entrevistados</div>
-        <p>Iago Montalvão, doutorando em Teoria Econômica na Unicamp; Ryan de Albuquerque da Silva, doutorando em Economia da Indústria e da Tecnologia na UFRJ; Hugo Ricardo Zschommler Sandim, professor da USP; e Joel Henrique Ellwanger, pós-doutorando na UFRGS (todas as respostas enviadas por escrito entre outubro e novembro de 2026).</p>
-      </div>
-      <div class="credits-block" id="fontes">
-        <div class="credits-label">Bases de dados e documentos</div>
-        <ul class="credits-list">
-          <li><a href="https://dados.gov.br/dados/conjuntos-dados/sistema-de-informacoes-geograficas-da-mineracao-sigmine" target="_blank" rel="noopener">ANM/Sigmine</a> — arquivo de dados abertos consultado em 22 de novembro de 2026.</li>
-          <li><a href="https://comexstat.mdic.gov.br/" target="_blank" rel="noopener">Comex Stat / Ministério do Desenvolvimento, Indústria, Comércio e Serviços</a> — dados de comércio exterior.</li>
-          <li><a href="https://www.iea.org/reports/rare-earth-elements/executive-summary" target="_blank" rel="noopener">Agência Internacional de Energia (AIE)</a> — participação da China no refino global e na produção de ímãs sinterizados em 2024.</li>
-          <li><a href="https://exame.com/mundo/china-da-mais-dois-meses-de-tregua-aos-eua-na-disputa-por-terras-raras/" target="_blank" rel="noopener">Exame e RTP</a> — prorrogação da suspensão dos controles adicionais chineses até janeiro de 2027; <a href="https://www.bnnbloomberg.ca/business/international/2025/11/07/china-announces-one-year-suspension-of-expanded-rare-earth-export-controls/" target="_blank" rel="noopener">BNN Bloomberg</a> — suspensão anunciada em novembro de 2025.</li>
-          <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm" target="_blank" rel="noopener">Lei nº 15.506/2026</a> e Projeto de Lei nº 2.780/2024 — Política Nacional de Minerais Críticos e Estratégicos.</li>
-          <li><a href="https://www.dfc.gov/media/press-releases/dfc-highlights-landmark-critical-minerals-investments-strengthen-us-national" target="_blank" rel="noopener">Serra Verde — anúncio, em fevereiro de 2026, do financiamento de US$ 565 milhões da DFC.</a></li>
-          <li><a href="https://www.sec.gov/Archives/edgar/data/1970622/000121390026045706/0001213900-26-045706-index.htm" target="_blank" rel="noopener">SEC — documentos regulatórios sobre o acordo de aquisição da Serra Verde.</a></li>
-          <li><a href="https://investors.usare.com/news-releases/news-release-details/usa-rare-earth-announces-definitive-agreement-acquire-serra" target="_blank" rel="noopener">USA Rare Earth — comunicado de 20 de abril de 2026</a> — anúncio da aquisição da Serra Verde e informações sobre o financiamento e o contrato de fornecimento.</li>
-          <li><a href="https://acobrasil.org.br/" target="_blank" rel="noopener">Instituto Aço Brasil</a> — dados sobre exportações de produtos siderúrgicos.</li>
-        </ul>
-      </div>
-      <div class="credits-block" id="direito-resposta">
-        <div class="credits-label">Direito de resposta</div>
-        <p>A reportagem procurou a Neo Performance Materials para confirmar se recebeu lotes brasileiros enviados à Estônia. A empresa não respondeu até o fechamento. O Saskatchewan Research Council (SRC), questionado sobre os embarques destinados ao Canadá, não confirmou nem negou o recebimento e recusou-se a comentar, alegando confidencialidade contratual. A USA Rare Earth também foi procurada por e-mail sobre o destino dos lotes, o teor do material exportado e os planos de processamento no Brasil, mas não retornou o contato.</p>
-        <p>O Ministério de Minas e Energia respondeu que a regulamentação da política compete ao MDIC. O ministério e o gabinete do deputado federal Zé Silva foram questionados sobre o prazo e os critérios do regulamento, mas não responderam até a publicação.</p>
+      <div class="credits-detail-grid">
+        <div class="credits-block" id="fontes">
+          <div class="credits-label">Bases de dados e documentos</div>
+          <ul class="credits-list">
+            <li><a href="https://dados.gov.br/dados/conjuntos-dados/sistema-de-informacoes-geograficas-da-mineracao-sigmine" target="_blank" rel="noopener">ANM/Sigmine</a> — arquivo de dados abertos consultado em 22 de novembro de 2026.</li>
+            <li><a href="https://comexstat.mdic.gov.br/" target="_blank" rel="noopener">Comex Stat / Ministério do Desenvolvimento, Indústria, Comércio e Serviços</a> — dados de comércio exterior.</li>
+            <li><a href="https://www.iea.org/reports/rare-earth-elements/executive-summary" target="_blank" rel="noopener">Agência Internacional de Energia (AIE)</a> — participação da China no refino global e na produção de ímãs sinterizados em 2024.</li>
+            <li><a href="https://exame.com/mundo/china-da-mais-dois-meses-de-tregua-aos-eua-na-disputa-por-terras-raras/" target="_blank" rel="noopener">Exame e RTP</a> — prorrogação da suspensão dos controles adicionais chineses até janeiro de 2027; <a href="https://www.bnnbloomberg.ca/business/international/2025/11/07/china-announces-one-year-suspension-of-expanded-rare-earth-export-controls/" target="_blank" rel="noopener">BNN Bloomberg</a> — suspensão anunciada em novembro de 2025.</li>
+            <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15506.htm" target="_blank" rel="noopener">Lei nº 15.506/2026</a> e Projeto de Lei nº 2.780/2024 — Política Nacional de Minerais Críticos e Estratégicos.</li>
+            <li><a href="https://www.dfc.gov/media/press-releases/dfc-highlights-landmark-critical-minerals-investments-strengthen-us-national" target="_blank" rel="noopener">Serra Verde — anúncio, em fevereiro de 2026, do financiamento de US$ 565 milhões da DFC.</a></li>
+            <li><a href="https://www.sec.gov/Archives/edgar/data/1970622/000121390026045706/0001213900-26-045706-index.htm" target="_blank" rel="noopener">SEC — documentos regulatórios sobre o acordo de aquisição da Serra Verde.</a></li>
+            <li><a href="https://investors.usare.com/news-releases/news-release-details/usa-rare-earth-announces-definitive-agreement-acquire-serra" target="_blank" rel="noopener">USA Rare Earth — comunicado de 20 de abril de 2026</a> — anúncio da aquisição da Serra Verde e informações sobre o financiamento e o contrato de fornecimento.</li>
+            <li><a href="https://acobrasil.org.br/" target="_blank" rel="noopener">Instituto Aço Brasil</a> — dados sobre exportações de produtos siderúrgicos.</li>
+          </ul>
+        </div>
+        <div class="credits-detail-right">
+          <div class="credits-block">
+            <div class="credits-label">Entrevistados</div>
+            <p>Iago Montalvão, doutorando em Teoria Econômica na Unicamp; Ryan de Albuquerque da Silva, doutorando em Economia da Indústria e da Tecnologia na UFRJ; Hugo Ricardo Zschommler Sandim, professor da USP; e Joel Henrique Ellwanger, pós-doutorando na UFRGS (todas as respostas enviadas por escrito entre outubro e novembro de 2026).</p>
+          </div>
+          <div class="credits-block" id="direito-resposta">
+            <div class="credits-label">Direito de resposta</div>
+            <p>A reportagem procurou a Neo Performance Materials para confirmar se recebeu lotes brasileiros enviados à Estônia. A empresa não respondeu até o fechamento. O Saskatchewan Research Council (SRC), questionado sobre os embarques destinados ao Canadá, não confirmou nem negou o recebimento e recusou-se a comentar, alegando confidencialidade contratual. A USA Rare Earth também foi procurada por e-mail sobre o destino dos lotes, o teor do material exportado e os planos de processamento no Brasil, mas não retornou o contato.</p>
+            <p>O Ministério de Minas e Energia respondeu que a regulamentação da política compete ao MDIC. O ministério e o gabinete do deputado federal Zé Silva foram questionados sobre o prazo e os critérios do regulamento, mas não responderam até a publicação.</p>
+          </div>
+        </div>
       </div>
     </div>
     <div class="credits-bottom">
