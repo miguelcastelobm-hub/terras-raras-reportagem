@@ -215,6 +215,14 @@ body>*{position:relative;z-index:1}
 .geo-map{height:340px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#303a31 0,#202722 68%)}
 .geo-lines{position:absolute;inset:0;width:100%;height:100%}
 .geo-node{position:absolute;z-index:1;display:flex;flex-direction:column;gap:5px;min-width:150px}
+.geo-country-shape{position:absolute;z-index:0;left:50%;top:-30px;transform:translateX(-50%);width:150px;height:112px;fill:#b51f2b;opacity:.13;pointer-events:none}
+.geo-node>*:not(.geo-country-shape){position:relative;z-index:1}
+.geo-us .geo-country-shape{width:155px;height:105px;top:-25px}
+.geo-brazil .geo-country-shape{width:105px;height:130px;top:-42px}
+.geo-china .geo-country-shape{width:150px;height:112px;top:-30px}
+.geo-pin,.geo-hint span{display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1;vertical-align:middle}
+.geo-pin{font-size:20px;}
+.geo-hint span{font-size:11px;flex:0 0 15px;transform:translateY(-1px)}
 .geo-node-kicker{font:8px var(--mono);letter-spacing:.13em;color:#aeb5a8}
 .geo-node strong{font:500 clamp(17px,2vw,22px) var(--serif);color:#f3f0e8}
 .geo-node small{font:10px var(--mono);color:#c1c6bb}
@@ -331,9 +339,9 @@ body>*{position:relative;z-index:1}
       <path d="M500 195 Q310 80 180 142 M500 195 Q700 75 820 142" fill="none" stroke="#c62828" stroke-width="2.2" stroke-dasharray="5 7"/>
       <path d="M500 195 Q650 280 820 142 M500 195 Q340 285 180 142" fill="none" stroke="#c62828" stroke-width="1" opacity=".45"/>
     </svg>
-    <div class="geo-node geo-us"><span class="geo-node-kicker">AMÉRICA DO NORTE</span><strong>Estados Unidos</strong><small>Busca por novas fontes</small><button class="geo-pin" data-geo="us" aria-label="Ver dado sobre o financiamento americano" aria-expanded="false">+</button></div>
-    <div class="geo-node geo-brazil"><span class="geo-node-kicker">AMÉRICA DO SUL</span><strong>Brasil</strong><small>Reservas e potencial mineral</small><button class="geo-pin" data-geo="br" aria-label="Ver dado sobre as reservas brasileiras" aria-expanded="false">+</button></div>
-    <div class="geo-node geo-china"><span class="geo-node-kicker">ÁSIA</span><strong>China</strong><small>Domínio das etapas industriais</small><button class="geo-pin" data-geo="cn" aria-label="Ver dados sobre o refino e os ímãs na China" aria-expanded="false">+</button></div>
+    <div class="geo-node geo-us"><svg class="geo-country-shape" viewBox="0 0 160 120" aria-hidden="true"><path d="M12 25 25 19 35 23 43 15 58 18 66 27 82 25 91 33 105 30 113 39 129 40 138 52 130 62 119 63 112 76 99 79 91 91 78 88 72 99 59 91 52 79 42 76 35 63 24 58 21 45 13 39Z M117 89 126 92 130 101 123 108 115 102Z"/></svg><span class="geo-node-kicker">AMÉRICA DO NORTE</span><strong>Estados Unidos</strong><small>Busca por novas fontes</small><button class="geo-pin" data-geo="us" aria-label="Ver dado sobre o financiamento americano" aria-expanded="false">+</button></div>
+    <div class="geo-node geo-brazil"><svg class="geo-country-shape" viewBox="0 0 120 150" aria-hidden="true"><path d="M47 5 63 12 76 10 85 22 101 27 96 42 108 53 99 66 103 81 91 91 87 108 73 119 66 139 53 132 46 119 34 111 29 95 18 86 24 71 15 58 27 46 25 32 38 24Z"/></svg><span class="geo-node-kicker">AMÉRICA DO SUL</span><strong>Brasil</strong><small>Reservas e potencial mineral</small><button class="geo-pin" data-geo="br" aria-label="Ver dado sobre as reservas brasileiras" aria-expanded="false">+</button></div>
+    <div class="geo-node geo-china"><svg class="geo-country-shape" viewBox="0 0 160 120" aria-hidden="true"><path d="M15 34 28 25 42 29 52 18 69 22 81 15 94 24 109 20 120 32 139 34 146 47 135 57 140 69 126 77 117 91 102 88 91 99 77 91 65 98 52 87 39 88 30 75 18 70 22 56 11 47Z"/></svg><span class="geo-node-kicker">ÁSIA</span><strong>China</strong><small>Domínio das etapas industriais</small><button class="geo-pin" data-geo="cn" aria-label="Ver dados sobre o refino e os ímãs na China" aria-expanded="false">+</button></div>
     <div class="geo-map-note">Conexões conceituais da disputa por abastecimento, tecnologia e processamento.</div>
   </div>
   <div class="geo-chain">
