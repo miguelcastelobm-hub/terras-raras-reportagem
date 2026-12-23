@@ -391,6 +391,64 @@ html{scroll-behavior:smooth}
  .data-card,.statline .stat,.geo-node,.geo-chain-steps>div{opacity:1;transform:none}
  .geo-lines path{stroke-dashoffset:0}
 }
+
+
+/* SCROLLYTELLING GEOPOLÍTICO — texto e mapa em paralelo */
+@media(min-width:1000px){
+ .section.dark:has(.geo-visual) .article-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(360px,.92fr);
+  column-gap:clamp(38px,5vw,72px);
+  row-gap:18px;
+  align-items:start;
+ }
+ .section.dark:has(.geo-visual) .prose{display:contents}
+ .section.dark:has(.geo-visual) .prose>p,
+ .section.dark:has(.geo-visual) .prose>blockquote{grid-column:1;max-width:100%}
+ .section.dark:has(.geo-visual) .geo-visual{
+  grid-column:2;grid-row:1 / span 10;
+  position:sticky;top:76px;align-self:start;
+  width:auto;max-width:none;margin:0;padding:20px 18px 16px;
+  max-height:calc(100vh - 100px);overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:#c7b9b2 transparent;
+ }
+ .section.dark:has(.geo-visual) .geo-caption{
+  grid-column:2;grid-row:11;width:auto;max-width:none;
+  margin:0;padding:0;font-size:9px;
+ }
+ .section.dark:has(.geo-visual) .aside{
+  grid-column:1 / -1;grid-row:12;margin-top:20px;
+ }
+ .section.dark:has(.geo-visual) .geo-map{height:clamp(260px,36vh,340px)}
+ .section.dark:has(.geo-visual) .geo-chain{padding-top:15px}
+}
+.geo-node{opacity:.42;filter:saturate(.45);transition:opacity .5s ease,filter .5s ease,transform .5s ease}
+.geo-visual[data-focus="us"] .geo-us,
+.geo-visual[data-focus="brazil"] .geo-brazil,
+.geo-visual[data-focus="china"] .geo-china{opacity:1;filter:saturate(1);transform:translateY(-3px)}
+.geo-visual[data-focus="us"] .geo-brazil,
+.geo-visual[data-focus="us"] .geo-china,
+.geo-visual[data-focus="brazil"] .geo-us,
+.geo-visual[data-focus="brazil"] .geo-china,
+.geo-visual[data-focus="china"] .geo-us,
+.geo-visual[data-focus="china"] .geo-brazil{opacity:.3;filter:saturate(.25)}
+.geo-visual[data-focus="chain"] .geo-node{opacity:.52;filter:saturate(.5)}
+.geo-visual[data-focus="chain"] .geo-chain-steps>div{opacity:1;transform:translateY(-3px)}
+.geo-visual[data-focus="chain"] .geo-chain-steps>div:nth-child(3){background:rgba(181,31,43,.09);outline:1px solid rgba(181,31,43,.22);outline-offset:7px}
+.geo-visual[data-focus="us"] .geo-lines path:nth-of-type(2),
+.geo-visual[data-focus="brazil"] .geo-lines path:nth-of-type(3),
+.geo-visual[data-focus="china"] .geo-lines path:nth-of-type(2){stroke:#b51f2b;stroke-width:3;opacity:1}
+.geo-visual[data-focus="us"] .geo-pin,
+.geo-visual[data-focus="brazil"] .geo-pin,
+.geo-visual[data-focus="china"] .geo-pin{background:#b51f2b;box-shadow:0 0 0 7px rgba(181,31,43,.13)}
+@media(max-width:999px){
+ .section.dark:has(.geo-visual) .geo-visual{position:relative;top:auto}
+ .geo-node{opacity:.9;filter:none}
+ .geo-visual[data-focus] .geo-node{opacity:.9;filter:none;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .geo-node{filter:none!important}
+}
 </style>
 </head>
 <body>
@@ -654,6 +712,26 @@ document.querySelector('.geo-pop-close').addEventListener('click',()=>{geoPop.cl
   });
  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
  targets.forEach(el=>observer.observe(el));
+})();
+
+
+/* O mapa acompanha o argumento em cada trecho da narrativa */
+(function(){
+ const map=document.querySelector('.geo-visual');
+ const prose=map&&map.closest('.prose');
+ if(!map||!prose||!('IntersectionObserver' in window))return;
+ const paragraphs=Array.from(prose.children).filter(el=>el.matches('p,blockquote'));
+ const sequence=['china','us','china','china','chain','brazil','brazil','brazil','brazil','brazil','brazil'];
+ map.dataset.focus='china';
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    const index=paragraphs.indexOf(entry.target);
+    if(index>=0)map.dataset.focus=sequence[index]||'brazil';
+   }
+  });
+ },{rootMargin:'-38% 0px -48% 0px',threshold:0});
+ paragraphs.forEach(p=>observer.observe(p));
 })();
 </script>
 </body></html>
