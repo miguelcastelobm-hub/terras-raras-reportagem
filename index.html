@@ -179,9 +179,9 @@ body>*{position:relative;z-index:1}
 .mineral-pop summary:after{content:" +";color:#f1efe8}
 .mineral-pop[open] summary:after{content:" −"}
 .pop-content{width:210px;background:#f1efe8;color:#202722;padding:13px 14px;line-height:1.55;box-shadow:5px 5px 0 rgba(0,0,0,.25);margin-top:7px}
-.pop-left{left:12%;top:57%}.pop-center{left:45%;top:68%}.pop-right{right:10%;top:55%}
+.pop-one{left:2%;top:78%}.pop-two{left:21%;top:78%}.pop-three{left:40%;top:78%}.pop-four{left:59%;top:78%}.pop-five{left:78%;top:78%}
 .mineral-art figcaption{font:10px/1.6 var(--mono);color:#aeb4aa;margin-top:13px}
-@media(max-width:620px){.two-line-title{font-size:clamp(34px,9vw,48px)}.mineral-art-top span:last-child{display:none}.pop-left{left:2%;top:8%}.pop-center{left:38%;top:70%}.pop-right{right:2%;top:8%}.pop-content{width:min(190px,55vw)}}
+@media(max-width:620px){.two-line-title{font-size:clamp(34px,9vw,48px)}.mineral-art-top span:last-child{display:none}.mineral-stage{height:300px}.mineral-pop{font-size:8px}.mineral-pop summary{padding:6px 4px;letter-spacing:0}.pop-one{left:0;top:82%}.pop-two{left:20%;top:82%}.pop-three{left:40%;top:82%}.pop-four{left:60%;top:82%}.pop-five{left:80%;top:82%}.pop-content{width:min(170px,58vw)}}
 
 
 
@@ -391,22 +391,32 @@ body>*{position:relative;z-index:1}
 <div class="statline"><div class="stat"><strong>R$ 47,35 bi</strong><span>Isenções federais ao setor mineral · 2017–2024</span></div><div class="stat"><strong>R$ 46,1 bi</strong><span>Arrecadação da CFEM no mesmo período</span></div><div class="stat"><strong>325 t</strong><span>Venda projetada em óxido contido no último trimestre</span></div></div>
 </section>
 <section class="section dark"><div class="section-head"><div class="section-no">03 / TECNOLOGIA</div><div><h2>O gargalo tecnológico e os desafios industriais</h2></div></div>
-<figure class="mineral-art" aria-label="Ilustração interativa de cristais minerais associados às terras raras">
-  <div class="mineral-art-top"><span>MATÉRIA-PRIMA / 3 DOS 17 ELEMENTOS</span><span>TOQUE OU PASSE O CURSOR NOS CRISTAIS</span></div>
+<figure class="mineral-art" aria-label="Ilustração interativa de cinco cristais associados a elementos de terras raras">
+  <div class="mineral-art-top"><span>MATÉRIA-PRIMA / 5 DOS 17 ELEMENTOS</span><span>TOQUE OU PASSE O CURSOR NOS CRISTAIS</span></div>
   <div class="mineral-stage">
     <div class="mineral-orbit orbit-one"></div><div class="mineral-orbit orbit-two"></div>
-    <svg viewBox="0 0 1000 440" role="img" aria-label="Composição abstrata de cristais facetados em vermelho, amarelo e tons minerais">
-      <defs><linearGradient id="crystalA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d77b"/><stop offset=".48" stop-color="#bd663f"/><stop offset="1" stop-color="#542d2b"/></linearGradient><linearGradient id="crystalB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6e7d2"/><stop offset=".5" stop-color="#8b9b8a"/><stop offset="1" stop-color="#384a43"/></linearGradient><linearGradient id="crystalC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1a18a"/><stop offset=".5" stop-color="#b52e35"/><stop offset="1" stop-color="#501d2b"/></linearGradient></defs>
-      <g opacity=".24" stroke="#d8dfc9" fill="none"><path d="M80 350H920M120 90V370M880 65V370"/><path d="M120 310L880 110M120 110L880 310"/></g>
-      <g class="crystal crystal-one"><path d="M260 330L305 105L360 55L415 150L390 350Z" fill="url(#crystalA)"/><path d="M305 105L360 55L350 220Z" fill="#f5e2a0"/><path d="M350 220L360 55L415 150L390 350Z" fill="#8e4936"/><path d="M260 330L350 220L390 350Z" fill="#d28b53"/></g>
-      <g class="crystal crystal-two"><path d="M430 350L455 150L520 85L570 180L550 350Z" fill="url(#crystalB)"/><path d="M455 150L520 85L505 240Z" fill="#e6ead7"/><path d="M505 240L520 85L570 180L550 350Z" fill="#65786e"/><path d="M430 350L505 240L550 350Z" fill="#a8b4a3"/></g>
-      <g class="crystal crystal-three"><path d="M600 345L630 130L690 70L750 155L720 350Z" fill="url(#crystalC)"/><path d="M630 130L690 70L675 235Z" fill="#f3b29a"/><path d="M675 235L690 70L750 155L720 350Z" fill="#7e2633"/><path d="M600 345L675 235L720 350Z" fill="#d55c4d"/></g>
-      <g fill="#d5e34b" font-family="monospace" font-size="17"><text x="155" y="395">Nd</text><text x="480" y="395">Dy</text><text x="775" y="395">Pr</text></g>
-      <g fill="#f1efe8" opacity=".65"><circle cx="190" cy="120" r="3"/><circle cx="810" cy="95" r="4"/><circle cx="850" cy="280" r="2"/><circle cx="165" cy="260" r="2"/></g>
+    <svg viewBox="0 0 1000 440" role="img" aria-label="Cinco cristais facetados identificados pelos símbolos Nd, Pr, Dy, Tb e Sm">
+      <defs>
+        <linearGradient id="crystalA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d77b"/><stop offset=".48" stop-color="#bd663f"/><stop offset="1" stop-color="#542d2b"/></linearGradient>
+        <linearGradient id="crystalB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6e7d2"/><stop offset=".5" stop-color="#8b9b8a"/><stop offset="1" stop-color="#384a43"/></linearGradient>
+        <linearGradient id="crystalC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1a18a"/><stop offset=".5" stop-color="#b52e35"/><stop offset="1" stop-color="#501d2b"/></linearGradient>
+        <linearGradient id="crystalD" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7c8ed"/><stop offset=".5" stop-color="#78618f"/><stop offset="1" stop-color="#30283e"/></linearGradient>
+        <linearGradient id="crystalE" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6d6c4"/><stop offset=".5" stop-color="#a28c63"/><stop offset="1" stop-color="#4d4438"/></linearGradient>
+      </defs>
+      <g opacity=".24" stroke="#d8dfc9" fill="none"><path d="M55 350H945M100 90V370M900 65V370"/><path d="M80 310L920 110M80 110L920 310"/></g>
+      <g class="crystal crystal-one"><path d="M105 340L125 160L170 105L215 170L200 350Z" fill="url(#crystalA)"/><path d="M125 160L170 105L160 245Z" fill="#f5e2a0"/><path d="M160 245L170 105L215 170L200 350Z" fill="#8e4936"/><path d="M105 340L160 245L200 350Z" fill="#d28b53"/></g>
+      <g class="crystal crystal-two"><path d="M285 345L305 135L350 75L395 155L380 350Z" fill="url(#crystalB)"/><path d="M305 135L350 75L340 235Z" fill="#e6ead7"/><path d="M340 235L350 75L395 155L380 350Z" fill="#65786e"/><path d="M285 345L340 235L380 350Z" fill="#a8b4a3"/></g>
+      <g class="crystal crystal-three"><path d="M460 345L480 115L525 50L570 145L555 350Z" fill="url(#crystalC)"/><path d="M480 115L525 50L515 225Z" fill="#f3b29a"/><path d="M515 225L525 50L570 145L555 350Z" fill="#7e2633"/><path d="M460 345L515 225L555 350Z" fill="#d55c4d"/></g>
+      <g class="crystal crystal-four"><path d="M635 345L655 145L700 85L745 165L730 350Z" fill="url(#crystalD)"/><path d="M655 145L700 85L690 235Z" fill="#e4d8f2"/><path d="M690 235L700 85L745 165L730 350Z" fill="#514365"/><path d="M635 345L690 235L730 350Z" fill="#a18ab8"/></g>
+      <g class="crystal crystal-five"><path d="M805 345L825 165L870 110L915 175L900 350Z" fill="url(#crystalE)"/><path d="M825 165L870 110L860 245Z" fill="#e8dfc5"/><path d="M860 245L870 110L915 175L900 350Z" fill="#62543f"/><path d="M805 345L860 245L900 350Z" fill="#b39b70"/></g>
+      <g fill="#d5e34b" font-family="monospace" font-size="17" text-anchor="middle"><text x="160" y="395">Nd</text><text x="340" y="395">Pr</text><text x="515" y="395">Dy</text><text x="690" y="395">Tb</text><text x="870" y="395">Sm</text></g>
+      <g fill="#f1efe8" opacity=".65"><circle cx="245" cy="120" r="3"/><circle cx="770" cy="95" r="4"/><circle cx="945" cy="280" r="2"/><circle cx="65" cy="260" r="2"/></g>
     </svg>
-    <details class="mineral-pop pop-left"><summary>Nd · Neodímio</summary><div class="pop-content">Essencial na fabricação de ímãs permanentes usados em motores elétricos e turbinas eólicas.</div></details>
-    <details class="mineral-pop pop-center"><summary>Dy · Disprósio</summary><div class="pop-content">Adicionado a ímãs de alto desempenho para manter a força magnética em temperaturas elevadas.</div></details>
-    <details class="mineral-pop pop-right"><summary>Pr · Praseodímio</summary><div class="pop-content">Usado em ligas magnéticas e em aplicações industriais de alta tecnologia.</div></details>
+    <details class="mineral-pop pop-one"><summary>Nd · Neodímio</summary><div class="pop-content">Essencial na fabricação de ímãs permanentes usados em motores elétricos e turbinas eólicas.</div></details>
+    <details class="mineral-pop pop-two"><summary>Pr · Praseodímio</summary><div class="pop-content">Integra ligas magnéticas, frequentemente combinado ao neodímio em ímãs permanentes.</div></details>
+    <details class="mineral-pop pop-three"><summary>Dy · Disprósio</summary><div class="pop-content">Adicionado a ímãs de alto desempenho para ajudar a manter a força magnética em temperaturas elevadas.</div></details>
+    <details class="mineral-pop pop-four"><summary>Tb · Térbio</summary><div class="pop-content">Pode melhorar o desempenho de ímãs permanentes em temperaturas elevadas e também é usado em materiais luminescentes.</div></details>
+    <details class="mineral-pop pop-five"><summary>Sm · Samário</summary><div class="pop-content">Forma ímãs de samário-cobalto, que mantêm bom desempenho em temperaturas elevadas e atendem a aplicações especializadas.</div></details>
   </div>
   <figcaption>Ilustração de cristais gerada por inteligência artificial, com informações e dados de apuração autoral da reportagem. Selecione cada etiqueta para saber mais.</figcaption>
 </figure>
