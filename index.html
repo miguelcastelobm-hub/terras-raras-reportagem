@@ -449,6 +449,22 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){
  .geo-node{filter:none!important}
 }
+
+
+/* Botão institucional: recorte apenas do símbolo UFF, sem o nome por extenso */
+.nav .uff-link{flex:0 0 58px;width:58px;height:42px}
+.uff-symbol{display:block;width:58px;height:32px;overflow:hidden;position:relative;flex:0 0 58px}
+.uff-symbol img{position:absolute;display:block;width:100px;height:auto;max-width:none;left:-21px;top:0;object-fit:initial;object-position:top}
+@media(max-width:760px){
+ .nav .uff-link{width:52px;height:38px;flex-basis:52px}
+ .uff-symbol{width:52px;height:30px;flex-basis:52px}
+ .uff-symbol img{width:90px;left:-19px;top:0}
+}
+@media(max-width:360px){
+ .nav .uff-link{width:48px;height:36px;flex-basis:48px}
+ .uff-symbol{width:48px;height:28px;flex-basis:48px}
+ .uff-symbol img{width:84px;left:-18px}
+}
 </style>
 </head>
 <body>
