@@ -184,9 +184,14 @@ body>*{position:relative;z-index:1}
 .crystal{transform-box:fill-box;transform-origin:center bottom;transition:transform .35s ease,filter .35s ease}
 .crystal:hover{transform:translateY(-8px) scale(1.035);filter:brightness(1.2)}
 .mineral-pop{position:absolute;z-index:3;font:10px var(--mono)}
-.economy-coins{display:flex;align-items:center;gap:12px;margin:18px 0 0;position:relative}
-.economy-coin{position:relative;flex:0 0 auto}
-.economy-coin summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;border:1px solid #b87936;outline:2px solid #e8c47b;outline-offset:-5px;background:radial-gradient(circle at 32% 25%,#fff0b8 0,#e8b85d 43%,#c77a32 78%,#f2cf80 100%);color:#704018;box-shadow:inset 0 2px 5px rgba(255,255,255,.8),inset 0 -4px 7px rgba(112,64,24,.2),0 3px 7px rgba(80,48,20,.16);transition:transform .2s ease,filter .2s ease}
+.economy-head .economy-heading{position:relative;min-height:142px;padding:0 158px 0 0;display:flex;align-items:flex-start}
+.economy-head .economy-heading h2{max-width:790px}
+.economy-coins{position:absolute;right:4px;top:0;width:142px;height:138px;margin:0}
+.economy-coin{position:absolute;flex:0 0 auto}
+.economy-coin:nth-child(1){left:43px;top:0}
+.economy-coin:nth-child(2){left:0;top:48px}
+.economy-coin:nth-child(3){left:72px;top:82px}
+.economy-coin summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid #b87936;outline:2px solid #e8c47b;outline-offset:-5px;background:radial-gradient(circle at 32% 25%,#fff0b8 0,#e8b85d 43%,#c77a32 78%,#f2cf80 100%);color:#704018;box-shadow:inset 0 2px 5px rgba(255,255,255,.8),inset 0 -4px 7px rgba(112,64,24,.2),0 3px 7px rgba(80,48,20,.16);transition:transform .2s ease,filter .2s ease}
 .economy-coin:nth-child(2) summary{background:radial-gradient(circle at 32% 25%,#ffe0a1 0,#dc9250 46%,#a94f32 82%,#f3c27b 100%);border-color:#a95c37;outline-color:#edb77a;color:#682f20}
 .economy-coin:nth-child(3) summary{background:radial-gradient(circle at 32% 25%,#fff0c0 0,#e4bd72 45%,#b58a43 82%,#f5d99a 100%);border-color:#a9823d;outline-color:#f0d18b;color:#674b20}
 .economy-coin summary:hover{transform:translateY(-3px) rotate(-7deg)}
@@ -197,7 +202,7 @@ body>*{position:relative;z-index:1}
 .economy-coin:nth-child(2) .pop-content{border-color:#b85e39}
 .economy-coin:nth-child(3) .pop-content{border-color:#c49a4e}
 body.dark-mode .economy-coin .pop-content{background:#30251d;color:#f6e8d2;border-color:#e4b45c}
-@media(max-width:760px){.economy-coins{gap:10px;margin-top:15px}.economy-coin summary{width:52px;height:52px}.economy-coin .pop-content{width:min(230px,75vw)}}
+@media(max-width:760px){.economy-head .economy-heading{min-height:0;padding:0 0 112px}.economy-head .economy-heading h2{max-width:none}.economy-coins{right:2px;top:auto;bottom:0;width:116px;height:104px}.economy-coin:nth-child(1){left:37px;top:0}.economy-coin:nth-child(2){left:0;top:38px}.economy-coin:nth-child(3){left:60px;top:60px}.economy-coin summary{width:40px;height:40px}.economy-coin .pop-content{width:min(230px,75vw)}}
 
 .mineral-pop summary{cursor:pointer;list-style:none;border:1px solid #d5e34b;background:#202722;color:#d5e34b;padding:8px 11px;letter-spacing:.06em}
 .mineral-pop summary::-webkit-details-marker{display:none}
@@ -456,12 +461,12 @@ body.dark-mode .progress,body.dark-mode .topline{background:#d34a52}
 <p>Na avaliação de Montalvão, transformar esse potencial em estratégia de longo prazo depende também da implementação da arquitetura institucional criada pela Lei 15.506, sancionada em setembro.</p>
 <p>Montalvão alerta que, sem regulamentação rigorosa e políticas de Estado capazes de sobreviver a mudanças de governo, o país corre o risco de ver suas diretrizes minerais revertidas a cada alternância de poder. Ele cita Chile e Argentina como exemplos: nos dois países, segundo o economista, mudanças de governo levaram à reversão das estratégias para o lítio. Para ele, sem continuidade, o Brasil corre o risco de permanecer como exportador de matéria-prima e importador de produtos manufaturados.</p>
 </article><aside class="aside">A concentração do refino e da fabricação de ímãs transforma minerais críticos em peças de uma disputa que ultrapassa o comércio e alcança a política externa, a indústria e a soberania tecnológica.</aside></div></section>
-<section class="section"><div class="section-head"><div class="section-no">02 / ECONOMIA</div><div><h2>Os dilemas da política econômica brasileira</h2></div></div>
+<section class="section"><div class="section-head economy-head"><div class="section-no">02 / ECONOMIA</div><div class="economy-heading"><h2>Os dilemas da política econômica brasileira</h2>
 <div class="economy-coins" aria-label="Destaques interativos da seção de economia">
   <details class="economy-coin"><summary aria-label="Prazo do contrato"><strong>15</strong></summary><div class="pop-content">O contrato firmado pela Serra Verde prevê a venda de toda a produção da primeira fase da mina por 15 anos a uma sociedade capitalizada pelo governo dos Estados Unidos e por investidores privados.</div></details>
   <details class="economy-coin"><summary aria-label="Preço mínimo de neodímio e praseodímio"><strong>110</strong></summary><div class="pop-content">O acordo estabelece preço mínimo de US$ 110 por quilo para neodímio e praseodímio. Há pisos também para disprósio e térbio, mesmo que os preços de mercado caiam.</div></details>
   <details class="economy-coin"><summary aria-label="Financiamento da DFC"><strong>565</strong></summary><div class="pop-content">A agência de fomento dos Estados Unidos anunciou financiamento de US$ 565 milhões para otimizar e expandir a mina Pela Ema, em Goiás. O acordo inclui opção de participação minoritária do governo americano.</div></details>
-</div>
+</div></div></div>
 <div class="article-grid"><article class="prose">
 <p>Os números comerciais mostram a dependência brasileira: o país vende compostos e compra componentes de maior valor agregado. Segundo o Comex Stat, base de comércio exterior do Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC), o Brasil exportou 680 toneladas de compostos de terras raras em 2025, 99,7% desse total, em peso, para os chineses.</p>
 <p>Na importação brasileira, foram 1.076 toneladas de ímãs permanentes de metal, categoria que inclui os ímãs de neodímio usados em motores elétricos, turbinas eólicas, equipamentos médicos e dispositivos eletrônicos. Desse montante, em peso, 88% vieram da China no mesmo recorte. Em valores, a venda de compostos rendeu cerca de US$12 milhões; a compra de ímãs estrangeiros, US$16,7 milhões no total. Nesses dois itens, o país gastou cerca de US$ 4,7 milhões a mais do que arrecadou, uma comparação de ordem de grandeza, já que são produtos diferentes.</p>
