@@ -425,6 +425,33 @@ body.dark-mode .section-dots a{background:#62585a;border-color:#8d7c7e}
 body.dark-mode .section-dots a[aria-current="location"]{background:#e2767c;border-color:#e2767c}
 body.dark-mode .section-dots a::after{background:#252323;color:#f2eeee;border-color:#514346;border-right-color:#d46a70}
 @media(max-width:760px){.section-dots{display:none}}
+
+/* INTERAÇÃO GEOMÉTRICA — seção ambiental */
+.environmental-interactive{margin:48px 0 42px;padding:25px 0 22px;border-top:1px solid #e8dddd;border-bottom:1px solid #e8dddd}
+.environmental-shapes{display:flex;align-items:center;justify-content:center;gap:clamp(28px,8vw,88px);padding:8px 0 24px}
+.environmental-shape{appearance:none;border:0;background:transparent;color:#777;display:flex;flex-direction:column;align-items:center;gap:13px;padding:8px 10px;cursor:pointer;font:9px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.environmental-shape span{display:block;width:42px;height:42px;background:#e9e5e3;border:1px solid #d8cecb;transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+.environmental-shape[data-risk="water"] span{border-radius:50%}
+.environmental-shape[data-risk="time"] span{transform:rotate(45deg) scale(.78);background:#f1eeee}
+.environmental-shape[data-risk="bio"] span{clip-path:polygon(50% 0,100% 100%,0 100%);background:#e9e5e3}
+.environmental-shape small{font:inherit;white-space:nowrap}
+.environmental-shape:hover span,.environmental-shape:focus-visible span{transform:scale(1.12);border-color:#b51f2b;box-shadow:0 0 0 5px rgba(181,31,43,.08)}
+.environmental-shape[data-risk="time"]:hover span,.environmental-shape[data-risk="time"]:focus-visible span{transform:rotate(45deg) scale(.9)}
+.environmental-shape.is-active{color:#b51f2b}
+.environmental-shape.is-active span{background:#b51f2b;border-color:#b51f2b;box-shadow:0 0 0 6px rgba(181,31,43,.09)}
+.environmental-shape[data-risk="time"].is-active span{transform:rotate(45deg) scale(.88)}
+.environmental-shape[data-risk="bio"].is-active span{background:#b51f2b}
+.environmental-shape:focus-visible{outline:2px solid #b51f2b;outline-offset:4px}
+.environmental-detail{max-width:560px;min-height:104px;margin:0 auto;text-align:center}
+.environmental-detail-index{font:9px var(--mono);letter-spacing:.12em;color:#b51f2b;text-transform:uppercase;margin-bottom:9px}
+.environmental-detail p{font-size:14px;line-height:1.65;margin:0;color:#555}
+body.dark-mode .environmental-interactive{border-color:#403a38}
+body.dark-mode .environmental-shape{color:#aaa}
+body.dark-mode .environmental-shape span{background:#333;border-color:#555}
+body.dark-mode .environmental-shape.is-active{color:#ef9297}
+body.dark-mode .environmental-shape.is-active span{background:#b51f2b;border-color:#b51f2b}
+body.dark-mode .environmental-detail p{color:#ccc}
+@media(max-width:520px){.environmental-interactive{margin:36px 0;padding:20px 0}.environmental-shapes{gap:12px;justify-content:space-around}.environmental-shape{gap:11px;padding:8px 4px;font-size:8px}.environmental-shape span{width:34px;height:34px}.environmental-detail{min-height:125px}.environmental-detail p{font-size:13px}}
 </style>
 </head>
 <body>
@@ -606,6 +633,17 @@ body.dark-mode .section-dots a::after{background:#252323;color:#f2eeee;border-co
 <p>Como poucos projetos chegaram à lavra, parte dos impactos descritos a seguir corresponde a riscos apontados por especialistas, e não a danos já documentados em operações brasileiras de terras raras.</p>
 <p><strong>Joel Henrique Ellwanger, biólogo e pesquisador do Departamento de Genética da Universidade Federal do Rio Grande do Sul (UFRGS), em nível de pós-doutorado</strong>, alerta que rios, águas subterrâneas e solos podem ser contaminados por substâncias liberadas das rochas, por reagentes usados no processamento, como ácidos, e pelos rejeitos. Dependendo do depósito, esses materiais também podem conter elementos radioativos, como urânio e tório.</p>
 <p>Ao avaliar os riscos da mineração em geral, e não um caso específico de terras raras no Brasil, Ellwanger explica que metais potencialmente tóxicos, como chumbo e cádmio, antes aprisionados nas rochas, podem atingir o solo, a água e os alimentos. Conforme o nível de exposição, a contaminação pode causar danos a órgãos, alterações genéticas e reprodutivas e elevar o risco de doenças crônicas e de alguns tipos de câncer.</p>
+<div class="environmental-interactive" aria-label="Explore os riscos ambientais">
+  <div class="environmental-shapes" role="group" aria-label="Selecione um risco ambiental">
+    <button class="environmental-shape is-active" type="button" data-risk="water" aria-label="Contaminação" aria-pressed="true"><span></span><small>Contaminação</small></button>
+    <button class="environmental-shape" type="button" data-risk="time" aria-label="Persistência" aria-pressed="false"><span></span><small>Persistência</small></button>
+    <button class="environmental-shape" type="button" data-risk="bio" aria-label="Biodiversidade" aria-pressed="false"><span></span><small>Biodiversidade</small></button>
+  </div>
+  <div class="environmental-detail" aria-live="polite">
+    <div class="environmental-detail-index">01 / CONTAMINAÇÃO</div>
+    <p>Substâncias liberadas das rochas, reagentes do processamento e rejeitos podem atingir rios, águas subterrâneas, solos e alimentos.</p>
+  </div>
+</div>
 <p>A extensão desses impactos também varia conforme as características geológicas e as condições ambientais. Segundo o especialista, em depósitos de argila os danos ao solo tendem a se concentrar nas camadas superficiais, enquanto na mineração a céu aberto em rocha dura as alterações são mais profundas. Os contaminantes podem alcançar as águas de forma lenta, por infiltração, ou rápida, em rompimentos de barragens e durante chuvas extremas.</p>
 <p>Os efeitos não necessariamente terminam com a paralisação das operações. Para Ellwanger, os riscos podem persistir por décadas. “O encerramento das atividades de mineração não significa necessariamente o fim dos riscos ambientais”, afirma. O biólogo considera a restauração completa “praticamente impossível” e observa que, na maioria dos casos, restam áreas “pobremente recuperadas”.</p>
 <p>Os custos ambientais também não são distribuídos igualmente. Quando os empreendimentos alcançam comunidades indígenas e famílias que dependem da terra, as consequências podem ser mais graves. Na análise do pesquisador, os benefícios prometidos pelas empresas “não chegam de forma satisfatória às comunidades locais”. A geração de empregos, acrescenta, costuma ficar abaixo do esperado. Enquanto isso, a população passa a conviver com a degradação do solo e a possível contaminação da água e do ar, com consequências para a saúde e para suas condições de vida.</p>
@@ -721,5 +759,17 @@ document.querySelectorAll('[data-geo]').forEach(btn=>btn.addEventListener('click
 }));
 document.querySelector('.geo-pop-close').addEventListener('click',()=>{geoPop.classList.remove('is-open');document.querySelectorAll('[data-geo]').forEach(b=>b.setAttribute('aria-expanded','false'))});
 
+
+const environmentalRisks={
+ water:{index:'01 / CONTAMINAÇÃO',text:'Substâncias liberadas das rochas, reagentes do processamento e rejeitos podem atingir rios, águas subterrâneas, solos e alimentos.'},
+ time:{index:'02 / PERSISTÊNCIA',text:'Os riscos ambientais podem continuar por décadas após a paralisação das operações. O encerramento da atividade não garante a recuperação integral das áreas.'},
+ bio:{index:'03 / BIODIVERSIDADE',text:'A degradação dos ambientes pode atingir ecossistemas e espécies silvestres e domésticas, além de afetar comunidades que dependem da terra.'}
+};
+document.querySelectorAll('.environmental-shape').forEach(btn=>btn.addEventListener('click',()=>{
+ const item=environmentalRisks[btn.dataset.risk];
+ document.querySelectorAll('.environmental-shape').forEach(shape=>{const active=shape===btn;shape.classList.toggle('is-active',active);shape.setAttribute('aria-pressed',String(active))});
+ document.querySelector('.environmental-detail-index').textContent=item.index;
+ document.querySelector('.environmental-detail p').textContent=item.text;
+}));
 </script>
 </body></html>
