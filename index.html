@@ -459,6 +459,23 @@ body.dark-mode .environmental-shape.is-active{color:#ef9297}
 body.dark-mode .environmental-shape.is-active span{background:#b51f2b;border-color:#b51f2b}
 body.dark-mode .environmental-detail p{color:#ccc}
 @media(max-width:520px){.environmental-interactive{margin:36px 0;padding:20px 0}.environmental-shapes{gap:12px;justify-content:space-around}.environmental-shape{gap:11px;padding:8px 4px;font-size:8px}.environmental-shape span{width:34px;height:34px}.environmental-detail{min-height:125px}.environmental-detail p{font-size:13px}}
+
+/* CRÉDITOS DO CABEÇALHO */
+@media(min-width:1001px){
+ .hero-meta{display:grid;grid-template-columns:minmax(390px,1.65fr) minmax(210px,1fr) minmax(165px,.8fr);gap:26px;align-items:start}
+ .hero-meta div{max-width:none;min-width:0}
+ .hero-meta div:first-child span{white-space:nowrap}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:24px 30px}
+ .hero-meta div{max-width:none;min-width:0}
+ .hero-meta div:first-child{grid-column:1/-1}
+ .hero-meta div:first-child span{white-space:nowrap}
+}
+@media(max-width:760px){
+ .hero-meta{display:flex;flex-wrap:wrap}
+ .hero-meta div:first-child span{white-space:normal}
+}
 </style>
 </head>
 <body>
