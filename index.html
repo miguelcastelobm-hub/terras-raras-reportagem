@@ -184,22 +184,21 @@ body>*{position:relative;z-index:1}
 .crystal{transform-box:fill-box;transform-origin:center bottom;transition:transform .35s ease,filter .35s ease}
 .crystal:hover{transform:translateY(-8px) scale(1.035);filter:brightness(1.2)}
 .mineral-pop{position:absolute;z-index:3;font:10px var(--mono)}
-.economy-coins{max-width:1100px;margin:-8px auto 58px;padding:26px 30px 30px;background:#e5e2d8;border-top:3px solid var(--rust)}
-.economy-coins-head{display:flex;justify-content:space-between;gap:15px;align-items:baseline;margin-bottom:24px;font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#686b62}
-.economy-coins-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.economy-coin{min-width:0;text-align:center}
-.economy-coin summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:142px;height:142px;margin:0 auto;border-radius:50%;border:1px solid #8d8064;outline:5px double rgba(141,128,100,.55);outline-offset:-10px;background:radial-gradient(circle at 32% 26%,#f5e8c7 0,#c7b58d 38%,#8d7957 72%,#d8c69e 100%);color:#453d30;box-shadow:inset 0 2px 8px rgba(255,255,255,.75),inset 0 -7px 12px rgba(57,45,26,.25),0 8px 15px rgba(32,35,33,.14);transition:transform .25s ease,filter .25s ease}
-.economy-coin summary:hover{transform:translateY(-5px) rotate(-4deg);filter:brightness(1.06)}
+.economy-coins{display:flex;align-items:center;gap:12px;margin:18px 0 0;position:relative}
+.economy-coin{position:relative;flex:0 0 auto}
+.economy-coin summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;border:1px solid #b87936;outline:2px solid #e8c47b;outline-offset:-5px;background:radial-gradient(circle at 32% 25%,#fff0b8 0,#e8b85d 43%,#c77a32 78%,#f2cf80 100%);color:#704018;box-shadow:inset 0 2px 5px rgba(255,255,255,.8),inset 0 -4px 7px rgba(112,64,24,.2),0 3px 7px rgba(80,48,20,.16);transition:transform .2s ease,filter .2s ease}
+.economy-coin:nth-child(2) summary{background:radial-gradient(circle at 32% 25%,#ffe0a1 0,#dc9250 46%,#a94f32 82%,#f3c27b 100%);border-color:#a95c37;outline-color:#edb77a;color:#682f20}
+.economy-coin:nth-child(3) summary{background:radial-gradient(circle at 32% 25%,#fff0c0 0,#e4bd72 45%,#b58a43 82%,#f5d99a 100%);border-color:#a9823d;outline-color:#f0d18b;color:#674b20}
+.economy-coin summary:hover{transform:translateY(-3px) rotate(-7deg)}
 .economy-coin summary::-webkit-details-marker{display:none}
-.economy-coin summary strong{font:700 24px/1 var(--serif);letter-spacing:-.04em}
-.economy-coin summary span{font:8px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.economy-coin[open] summary{transform:translateY(-3px);filter:brightness(1.08)}
-.economy-coin .pop-content{width:min(100%,270px);margin:17px auto 0;background:#fbfaf6;border-top:2px solid var(--rust);box-shadow:4px 4px 0 rgba(32,35,33,.12);font:12px/1.65 var(--sans);text-align:left;padding:15px 17px}
-.economy-coins-hint{font:9px var(--mono);color:#777a72;text-align:center;margin:22px 0 0;letter-spacing:.08em}
-body.dark-mode .economy-coins{background:#242724;border-color:#d5e34b}
-body.dark-mode .economy-coins-head,body.dark-mode .economy-coins-hint{color:#b9bdb4}
-body.dark-mode .economy-coin .pop-content{background:#191d1a;color:#e8e6e2;border-color:#d5e34b}
-@media(max-width:620px){.economy-coins{padding:22px 15px;margin-bottom:45px}.economy-coins-grid{gap:15px}.economy-coin summary{width:clamp(88px,25vw,124px);height:clamp(88px,25vw,124px);outline-offset:-7px}.economy-coin summary strong{font-size:clamp(15px,4.5vw,21px)}.economy-coin summary span{font-size:7px}.economy-coin .pop-content{font-size:11px;padding:12px}.economy-coins-head{font-size:8px}}
+.economy-coin summary strong{font:700 11px/1 var(--mono);letter-spacing:-.04em}
+.economy-coin[open] summary{transform:translateY(-2px) scale(1.05)}
+.economy-coin .pop-content{position:absolute;top:calc(100% + 10px);left:0;width:230px;margin:0;padding:13px 15px;background:#fff5df;color:#493522;border-top:2px solid #c77a32;box-shadow:0 7px 20px rgba(75,44,19,.18);font:12px/1.6 var(--sans);z-index:8}
+.economy-coin:nth-child(2) .pop-content{border-color:#b85e39}
+.economy-coin:nth-child(3) .pop-content{border-color:#c49a4e}
+body.dark-mode .economy-coin .pop-content{background:#30251d;color:#f6e8d2;border-color:#e4b45c}
+@media(max-width:760px){.economy-coins{gap:10px;margin-top:15px}.economy-coin summary{width:52px;height:52px}.economy-coin .pop-content{width:min(230px,75vw)}}
+
 .mineral-pop summary{cursor:pointer;list-style:none;border:1px solid #d5e34b;background:#202722;color:#d5e34b;padding:8px 11px;letter-spacing:.06em}
 .mineral-pop summary::-webkit-details-marker{display:none}
 .mineral-pop summary:after{content:" +";color:#f1efe8}
@@ -458,14 +457,10 @@ body.dark-mode .progress,body.dark-mode .topline{background:#d34a52}
 <p>Montalvão alerta que, sem regulamentação rigorosa e políticas de Estado capazes de sobreviver a mudanças de governo, o país corre o risco de ver suas diretrizes minerais revertidas a cada alternância de poder. Ele cita Chile e Argentina como exemplos: nos dois países, segundo o economista, mudanças de governo levaram à reversão das estratégias para o lítio. Para ele, sem continuidade, o Brasil corre o risco de permanecer como exportador de matéria-prima e importador de produtos manufaturados.</p>
 </article><aside class="aside">A concentração do refino e da fabricação de ímãs transforma minerais críticos em peças de uma disputa que ultrapassa o comércio e alcança a política externa, a indústria e a soberania tecnológica.</aside></div></section>
 <section class="section"><div class="section-head"><div class="section-no">02 / ECONOMIA</div><div><h2>Os dilemas da política econômica brasileira</h2></div></div>
-<div class="economy-coins" aria-label="Destaques sobre os acordos econômicos da Serra Verde">
-  <div class="economy-coins-head"><span>ECONOMIA EM FOCO</span><span>TOQUE NAS MOEDAS PARA REVELAR</span></div>
-  <div class="economy-coins-grid">
-    <details class="economy-coin"><summary><strong>15 anos</strong><span>Prazo do contrato</span></summary><div class="pop-content">O contrato firmado pela Serra Verde prevê a venda de toda a produção da primeira fase da mina a uma sociedade capitalizada pelo governo dos Estados Unidos e por investidores privados.</div></details>
-    <details class="economy-coin"><summary><strong>US$ 110</strong><span>Por quilo · NdPr</span></summary><div class="pop-content">O acordo estabelece preço mínimo de US$ 110 por quilo para neodímio e praseodímio. Há pisos também para disprósio e térbio, mesmo que os preços de mercado caiam.</div></details>
-    <details class="economy-coin"><summary><strong>US$ 565 mi</strong><span>Financiamento DFC</span></summary><div class="pop-content">A agência de fomento dos Estados Unidos anunciou financiamento desse valor para otimizar e expandir a mina Pela Ema, em Goiás. O acordo inclui opção de participação minoritária do governo americano.</div></details>
-  </div>
-  <div class="economy-coins-hint">TRÊS TERMOS DOS ACORDOS QUE REORGANIZAM A CADEIA</div>
+<div class="economy-coins" aria-label="Destaques interativos da seção de economia">
+  <details class="economy-coin"><summary aria-label="Prazo do contrato"><strong>15</strong></summary><div class="pop-content">O contrato firmado pela Serra Verde prevê a venda de toda a produção da primeira fase da mina por 15 anos a uma sociedade capitalizada pelo governo dos Estados Unidos e por investidores privados.</div></details>
+  <details class="economy-coin"><summary aria-label="Preço mínimo de neodímio e praseodímio"><strong>110</strong></summary><div class="pop-content">O acordo estabelece preço mínimo de US$ 110 por quilo para neodímio e praseodímio. Há pisos também para disprósio e térbio, mesmo que os preços de mercado caiam.</div></details>
+  <details class="economy-coin"><summary aria-label="Financiamento da DFC"><strong>565</strong></summary><div class="pop-content">A agência de fomento dos Estados Unidos anunciou financiamento de US$ 565 milhões para otimizar e expandir a mina Pela Ema, em Goiás. O acordo inclui opção de participação minoritária do governo americano.</div></details>
 </div>
 <div class="article-grid"><article class="prose">
 <p>Os números comerciais mostram a dependência brasileira: o país vende compostos e compra componentes de maior valor agregado. Segundo o Comex Stat, base de comércio exterior do Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC), o Brasil exportou 680 toneladas de compostos de terras raras em 2025, 99,7% desse total, em peso, para os chineses.</p>
