@@ -116,6 +116,16 @@ h2{font-family:var(--serif);font-size:clamp(40px,6vw,72px);font-weight:700;line-
 .closing h2{font-size:clamp(48px,7.5vw,88px);letter-spacing:-.085em}
 .closing p{font-family:var(--sans);font-size:18px;line-height:1.75;font-weight:500;letter-spacing:-.025em}
 .footer{font-family:var(--mono);font-size:9px;letter-spacing:.06em;padding:38px max(5vw,24px);border-top:2px solid #b51f2b}
+.contact-section{padding:42px max(5vw,24px);background:#f8f6f5;border-top:1px solid #e8dddd;color:#242124}
+.contact-inner{max-width:1120px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:30px}
+.contact-title{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#b51f2b;margin-bottom:14px}
+.contact-links{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:15px;line-height:1.7}
+.contact-links a{color:inherit;text-decoration:none;border-bottom:1px solid #b51f2b}
+.contact-links a:hover{color:#b51f2b}
+body.dark-mode .contact-section{background:#191919;color:#e8e6e2;border-color:#403a38}
+body.dark-mode .contact-title{color:#ef9297}
+body.dark-mode .contact-links a{color:#e8e6e2;border-color:#b51f2b}
+@media(max-width:760px){.contact-inner{display:block}.contact-links{display:grid;gap:8px}}
 .backtop{font-family:var(--mono);box-shadow:0 5px 20px rgba(0,0,0,.12)}
 @media(max-width:760px){
  .hero{min-height:600px;padding:76px 22px 60px}.hero h1{font-size:clamp(53px,14vw,82px);letter-spacing:-.08em}.hero-meta{gap:20px;margin-top:48px}.hero-meta div{min-width:40%}.intro{margin:75px auto 85px;padding:0 22px}.section{padding:75px 20px}.section-head{grid-template-columns:42px 1fr;gap:10px}.article-grid{grid-template-columns:1fr;gap:25px}.aside{order:-1;max-width:100%;margin-bottom:15px}.prose{font-size:15.5px}.map-frame .flourish-embed,.map-frame .flourish-embed iframe{min-height:490px}.closing{padding:80px 22px}.footer{gap:16px}
@@ -617,6 +627,17 @@ body.dark-mode .progress,body.dark-mode .topline{background:#d34a52}
         
       </a>
       <div class="credits-note">Trabalho produzido para a disciplina obrigatória Jornalismo para Plataformas Digitais · 2026.2<br>Ministrada por Rachel Bertol Domingues.</div>
+    </div>
+  </div>
+</section>
+<section class="contact-section" id="contato" aria-label="Contato">
+  <div class="contact-inner">
+    <div>
+      <div class="contact-title">Contato</div>
+      <div class="contact-links">
+        <a href="mailto:miguelbcbm@id.uff.br">miguelbcbm@id.uff.br</a>
+        <a href="tel:+5582993454832">(82) 99345-4832</a>
+      </div>
     </div>
   </div>
 </section>
