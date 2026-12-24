@@ -184,17 +184,24 @@ body>*{position:relative;z-index:1}
 .crystal{transform-box:fill-box;transform-origin:center bottom;transition:transform .35s ease,filter .35s ease}
 .crystal:hover{transform:translateY(-8px) scale(1.035);filter:brightness(1.2)}
 .mineral-pop{position:absolute;z-index:3;font:10px var(--mono)}
-.economy-coins{display:flex;justify-content:flex-end;align-items:center;gap:12px;max-width:1120px;margin:18px auto 38px}
-.economy-coin{position:relative;flex:0 0 auto}
-.economy-coin summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid #d7c7a5;background:#fff;color:#8a672e;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #eee5d5;transition:background .2s ease,border-color .2s ease,color .2s ease}
-.economy-coin summary:hover{background:#fbf8f1;border-color:#b51f2b;color:#b51f2b}
-.economy-coin summary::-webkit-details-marker{display:none}
-.economy-coin summary strong{font:600 11px/1 var(--mono);letter-spacing:-.04em}
-.economy-coin[open] summary{border-color:#b51f2b;color:#b51f2b}
-.economy-coin .pop-content{position:absolute;top:calc(100% + 9px);right:0;left:auto;width:min(260px,calc(100vw - 48px));margin:0;padding:14px 16px;background:#fff;color:#444;border:1px solid #eee5e3;border-top:2px solid #b51f2b;box-shadow:0 8px 22px rgba(32,32,36,.08);font:12px/1.65 var(--sans);z-index:8}
-body.dark-mode .economy-coin summary{background:#202124;color:#e0c58f;border-color:#8f7952;box-shadow:inset 0 0 0 3px #202124,inset 0 0 0 4px #514632}
-body.dark-mode .economy-coin summary:hover,body.dark-mode .economy-coin[open] summary{border-color:#e0a0a4;color:#e0a0a4}
+.economy-coins{display:flex;justify-content:flex-end;align-items:flex-start;gap:14px;max-width:1120px;margin:18px auto 38px}
+.economy-coin{position:relative;flex:0 0 auto;outline:none}
+.economy-coin .coin-trigger{position:relative;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid #d7c7a5;background:#fff;color:#8a672e;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #eee5d5;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .25s ease}
+.economy-coin .coin-trigger strong{font:600 11px/1 var(--mono);letter-spacing:-.04em}
+.economy-coin:hover .coin-trigger,.economy-coin:focus-visible .coin-trigger{background:#fbf8f1;border-color:#b51f2b;color:#b51f2b;transform:translateY(-3px)}
+.economy-coin .pop-content{position:absolute;top:calc(100% + 12px);right:0;left:auto;width:min(260px,calc(100vw - 48px));margin:0;padding:14px 16px;background:#fff;color:#444;border:1px solid #eee5e3;border-top:2px solid #b51f2b;box-shadow:0 8px 22px rgba(32,32,36,.08);font:12px/1.65 var(--sans);z-index:8;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease,visibility .22s ease;pointer-events:none}
+.economy-coin:hover .pop-content,.economy-coin:focus-visible .pop-content{opacity:1;visibility:visible;transform:translateY(0)}
+.economy-coin .particle{position:absolute;left:50%;top:5px;width:4px;height:4px;border-radius:50%;background:#c7a96c;opacity:0;pointer-events:none}
+.economy-coin:hover .particle,.economy-coin:focus-visible .particle{animation:coin-particle 1s ease-out infinite}
+.economy-coin .particle:nth-child(2){margin-left:-11px;animation-delay:0s}
+.economy-coin .particle:nth-child(3){margin-left:7px;animation-delay:.18s}
+.economy-coin .particle:nth-child(4){margin-left:-3px;animation-delay:.36s}
+.economy-coin .particle:nth-child(5){margin-left:13px;animation-delay:.52s}
+@keyframes coin-particle{0%{transform:translateY(10px) scale(.5);opacity:0}20%{opacity:.8}100%{transform:translateY(-34px) scale(1.1);opacity:0}}
+body.dark-mode .economy-coin .coin-trigger{background:#202124;color:#e0c58f;border-color:#8f7952;box-shadow:inset 0 0 0 3px #202124,inset 0 0 0 4px #514632}
+body.dark-mode .economy-coin:hover .coin-trigger,body.dark-mode .economy-coin:focus-visible .coin-trigger{border-color:#e0a0a4;color:#e0a0a4}
 body.dark-mode .economy-coin .pop-content{background:#252323;color:#f2eeee;border-color:#514346;border-top-color:#d46a70}
+@media(hover:none){.economy-coins{flex-wrap:wrap;justify-content:flex-start}.economy-coin{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;gap:10px;width:100%}.economy-coin .pop-content{position:static;grid-column:2;grid-row:1;width:auto;opacity:1;visibility:visible;transform:none;pointer-events:auto}.economy-coin .particle{display:none}}
 .mineral-pop summary{cursor:pointer;list-style:none;border:1px solid #d5e34b;background:#202722;color:#d5e34b;padding:8px 11px;letter-spacing:.06em}
 .mineral-pop summary::-webkit-details-marker{display:none}
 .mineral-pop summary:after{content:" +";color:#f1efe8}
@@ -469,9 +476,18 @@ body.dark-mode .progress,body.dark-mode .topline{background:#d34a52}
 <p>Os dados não indicam que a venda aos EUA tenha feito a empresa deixar de vender à China. O último embarque para o país foi em novembro de 2025, antes do anúncio da compra, em abril de 2026, e de sua conclusão, em setembro. A empresa atribui a suspensão do contrato anterior à produção restrita. As exportações aparecem como brasileiras porque o Comex Stat contabiliza o que sai do território nacional, independentemente da nacionalidade de quem controla a empresa.</p>
 </article><aside class="aside">A alta de 2025 foi excepcional e, em parte, explicada pela venda de estoques acumulados. Os dados parciais de 2026 mostram outra configuração de destinos.</aside></div>
 <div class="economy-coins" aria-label="Destaques interativos da seção de economia">
-  <details class="economy-coin"><summary aria-label="Prazo do contrato"><strong>15</strong></summary><div class="pop-content">O contrato firmado pela Serra Verde prevê a venda de toda a produção da primeira fase da mina por 15 anos a uma sociedade capitalizada pelo governo dos Estados Unidos e por investidores privados.</div></details>
-  <details class="economy-coin"><summary aria-label="Preço mínimo de neodímio e praseodímio"><strong>110</strong></summary><div class="pop-content">O acordo estabelece preço mínimo de US$ 110 por quilo para neodímio e praseodímio. Há pisos também para disprósio e térbio, mesmo que os preços de mercado caiam.</div></details>
-  <details class="economy-coin"><summary aria-label="Financiamento da DFC"><strong>565</strong></summary><div class="pop-content">A agência de fomento dos Estados Unidos anunciou financiamento de US$ 565 milhões para otimizar e expandir a mina Pela Ema, em Goiás. O acordo inclui opção de participação minoritária do governo americano.</div></details>
+  <div class="economy-coin" tabindex="0" role="group" aria-label="Contrato de 15 anos">
+    <span class="coin-trigger"><strong>15</strong></span><span class="particle" aria-hidden="true"></span><span class="particle" aria-hidden="true"></span><span class="particle" aria-hidden="true"></span><span class="particle" aria-hidden="true"></span>
+    <div class="pop-content">O contrato firmado pela Serra Verde prevê a venda de toda a produção da primeira fase da mina por 15 anos a uma sociedade capitalizada pelo governo dos Estados Unidos e por investidores privados.</div>
+  </div>
+  <div class="economy-coin" tabindex="0" role="group" aria-label="Preço mínimo de 110 dólares por quilo">
+    <span class="coin-trigger"><strong>110</strong></span><span class="particle" aria-hidden="true"></span><span class="particle" aria-hidden="true"></span><span class="particle" aria-hidden="true"></span><span class="particle" aria-hidden="true"></span>
+    <div class="pop-content">O acordo estabelece preço mínimo de US$ 110 por quilo para neodímio e praseodímio. Há pisos também para disprósio e térbio, mesmo que os preços de mercado caiam.</div>
+  </div>
+  <div class="economy-coin" tabindex="0" role="group" aria-label="Financiamento de 565 milhões de dólares">
+    <span class="coin-trigger"><strong>565</strong></span><span class="particle" aria-hidden="true"></span><span class="particle" aria-hidden="true"></span><span class="particle" aria-hidden="true"></span><span class="particle" aria-hidden="true"></span>
+    <div class="pop-content">A agência de fomento dos Estados Unidos anunciou financiamento de US$ 565 milhões para otimizar e expandir a mina Pela Ema, em Goiás. O acordo inclui opção de participação minoritária do governo americano.</div>
+  </div>
 </div>
 <div class="chart-wrap" id="dados"><div class="chart-top"><div><div class="chart-label">Visualização 01 · Comércio exterior</div><div class="chart-title">A virada nas exportações brasileiras de terras raras</div><div class="chart-sub">Após pico puxado por estoque em 2025, embarques despencam em 2026 e a China desaparece da lista de destinos de compostos</div></div><div class="chart-label">Total exportado (em peso)</div></div>
 <div class="bars"><div class="bar-col"><div class="bar-value">60,9 t</div><div class="bar" style="height:9%"></div><div class="bar-year">2024</div></div><div class="bar-col"><div class="bar-value">679,8 t</div><div class="bar" style="height:100%"></div><div class="bar-year">2025 · alta de 11x com venda de estoque</div></div><div class="bar-col"><div class="bar-value">56,2 t</div><div class="bar" style="height:8.3%"></div><div class="bar-year">2026* · janeiro a outubro</div></div></div>
